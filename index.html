@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
-<title>Dévale</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ff6a1f' d='M50 10 95 90H5z'/%3E%3C/svg%3E">
+<title>Dévale</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="theme-color" content="#0d0807">
 <meta name="description" content="Descends la montagne avant la catastrophe. Cinq niveaux, de plus en plus durs.">
 <meta property="og:title" content="Dévale"><meta property="og:description" content="Descends la montagne avant la catastrophe."><meta property="og:image" content="https://ygsamuel.github.io/devale/thumb.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
@@ -102,7 +102,7 @@ body{background:#1a120d}
 <button class="go" id="play">Descendre</button><div id="pick"></div><p id="keys"></p><div class="top3"></div><p id="turn">Tourne ton téléphone à l’horizontale pour une vue plus large.</p></div></section>
 <section class="scr" id="end" hidden><div><h2 id="et"></h2><p id="ep"></p><div class="st" id="es"></div><form id="nf" hidden><label for="nn">Top 3 ! Écris ton nom</label><div><input id="nn" maxlength="12" autocomplete="off" enterkeyhint="done" placeholder="Ton nom"><button>Garder</button></div></form><button class="go" id="eb"></button><br><button class="alt" id="em">Menu</button><div class="top3"></div></div></section>
 <section class="scr" id="pz" hidden><div><h2>Pause</h2><p>La catastrophe t’attend.</p><button class="go" id="pr">Reprendre</button><br><button class="alt" id="pm">Menu</button></div></section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -551,4 +551,5 @@ Promise.all(L.map(u=>(u.endsWith('json')?fetch(u).then(r=>{if(!r.ok)throw Error(
  $('play').disabled=false;$('play').textContent='Descendre';size();menu();requestAnimationFrame(frame)}).catch(e=>{$('play').textContent='Recharger';$('play').disabled=false;$('play').onclick=()=>location.reload();$('keys').textContent='Une image du jeu n’a pas pu se charger. Vérifie ta connexion puis recharge.'})}
 window.devale={cam,R,get S(){return S},get items(){return items},get mode(){return mode},start,press,step,finish,draw,hud,cfg};
 }
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
