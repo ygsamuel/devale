@@ -392,7 +392,7 @@ function finalise(){if(mirOn&&RM&&!(S.leap&&S.leap.cab)){mirror();RF.t.value=RM.
 
 /* ---------- Construction d'un niveau ---------- */
 let surv=false,dif=false,SV=null; // survie, mode difficile, fabrication du torrent sans fin
-const SD=900,cfgS=d=>{const k=d/480,e=Math.min(4,k*.6);return{v:Math.min(23.5,15.6+k*.85),gap:2-e*.1,ql:Math.min(5,2+(k>>1)),qp:Math.max(.5,.95-k*.05),see:Math.max(1.55,2-e*.12),hit:.4+e*.025,pr:Math.max(.95,1.28-k*.04)}};
+const SD=-99,cfgS=d=>{const k=d/480;return{v:Math.min(23.5,18.8+k*.7),gap:1.7,ql:5,qp:Math.max(.5,.667-k*.025),see:Math.max(1.55,1.65-k*.02),hit:Math.min(.5,.475+k*.004),pr:Math.max(.95,1.075-k*.02)}};
 const LX=2.3,HW=4,CH=40;let S0=W[0],S=null,items=[],chunks=[],tops=[],fires=null,mode='menu',nLv=1;
 let save={max:5,best:0,top:[],nom:''};try{save=Object.assign(save,JSON.parse(localStorage.getItem('devale2')||'{}'))}catch(e){}save.max=5;save.top=Array.isArray(save.top)?save.top.filter(a=>a&&(save.v===2||a.l===1)):[];save.v=2;
 const keep=()=>{try{localStorage.setItem('devale2',JSON.stringify(save))}catch(e){}};
@@ -486,7 +486,7 @@ function planH(n,c){const L=Math.round(c.v*c.time),ev=[],end=L-c.v*2.2,v=c.v,W0=
   {const bs=['beam','b2','jb','bj','rouler'].includes(last);if(t==='fork')d+=v*(bs?1:.5);else if(t==='pont'&&bs)d+=v*.45}
   ev.push({t,d});d+=t==='row'?v*DUR.row:len;last=t}
  return{L,ev}}
-function*planS(){let d=15.6*4,k=0,bag=[],last='',cabAt=rnd(520,700),hb=false;
+function*planS(){let d=18.8*3,k=0,bag=[],last='',cabAt=rnd(520,700),hb=false;
  const K0=['zig','zig','pont','pont','pont','act','act','roll','beam','low','gap','drop','combo'],K1=['g2','b2','jb','bj','dj','dj','gr','gr','act','act','act','act','act','zig','gap','beam','low','pont','pont'],bas=['beam','b2','jb','bj','rouler','combo'];
  for(;;){const c=cfgS(d),v=c.v,hd=d>SD;k++;if(hd!==hb){hb=hd;bag=[];k=1}let t;
   if(d>cabAt&&bas.indexOf(last)<0){t='cable';cabAt=d+rnd(750,1100)}
@@ -674,7 +674,7 @@ function press(k){
 function lose(){if(S.over)return;S.over=.01;S.gap=0;noise(1.6,300,1);tone(220,1,'sawtooth',.2,40);hideSay();S.p=S.q=null;drawQ()}
 function step(dt){
  if(SV&&mode==='run')file(S);
- const s=S,c=s.c;if(SV&&mode==='run'&&!s.over){Object.assign(c,cfgS(s.d));if(!s.dif&&s.d>SD-12){s.dif=true;say('Ça se corse !','Double saut, grappin et flèches',1.8)}const b=Math.floor(s.d/500);if(b>(s.b5||0)){s.b5=b;if(!s.q&&!s.p&&s.d>SD+50)say(fmt(b*500)+' m !','',1);tone(784,.1,'triangle',.18);tone(1175,.18,'triangle',.18,0,.1)}}s.t+=dt;let v=c.v;const w0=mode==='menu';
+ const s=S,c=s.c;if(SV&&mode==='run'&&!s.over){Object.assign(c,cfgS(s.d));s.dif=true;const b=Math.floor(s.d/500);if(b>(s.b5||0)){s.b5=b;if(!s.q&&!s.p&&s.d>SD+50)say(fmt(b*500)+' m !','',1);tone(784,.1,'triangle',.18);tone(1175,.18,'triangle',.18,0,.1)}}s.t+=dt;let v=c.v;const w0=mode==='menu';
  if(s.q){s.q.t-=dt;v=s.q.v;if(s.q.t<=0||(s.q.o&&s.q.o.d-s.d<3))endQ(false)}
  if(s.p){const p=s.p;p.t-=dt;if(p.ok&&(p.o.d-s.d)/c.v<=p.at){p.o.done=1;p.o.won=.001;s.act=.5;s.actK=p.o.a;good(.04);if(p.o.a==='glace'){p.o.gone=1;puff(0,1.2,-1.2,40,p.o.col,6,.27);puff(s.x,1.2,-1,12,'#ffffff',4,.3);noise(.5,2600,.6,0,'highpass');tone(1400,.18,'triangle',.18,500)}else if(p.o.a==='arbre'){puff(s.x-.6,1.4,-.8,12,s.w.wood,4,.2);noise(.3,420,.8);tone(120,.25,'sawtooth',.18,60)}else noise(.8,1300,.4);shake=Math.max(shake,.3);s.p=null;drawQ();hideSay()}else if(!p.ok&&p.t<=0){p.o.late=1;s.p=null;drawQ();hideSay()}}
  if(s.trip>0){s.trip-=dt;v*=.72}
@@ -745,7 +745,7 @@ let endAt=0;
 function start(n){audio();if(surv){dif=false;n=4;lastN=0}else{if(n!==lastN)tries=0;lastN=nLv=n}run={id:'p'+Date.now().toString(36)+(Math.random()*1e6|0).toString(36),nom:''};keyOld=keyLog;keyLog=[];build(n);tries++;mode='run';S.gap=1;for(const i of['menu','end','pz'])$(i).hidden=true;$('hud').hidden=false;say(S.w.cat,surv?'Survie · descends le plus loin possible':`Niveau ${n} · ${S.w.n}`,2.2);noise(2.2,240,.9);shake=.5;hud();document.activeElement&&document.activeElement.blur()}
 function menu(){mode='menu';if(surv)dif=false;build(surv?4:nLv,true);$('hud').hidden=true;$('end').hidden=$('pz').hidden=true;$('menu').hidden=false;pickers();board()}
 function pickers(){const m=5;for(const b of $('dif').children)b.setAttribute('aria-pressed',+b.dataset.d===(surv?2:+dif));$('pick').hidden=surv;$('pick').innerHTML=[...Array(m)].map((_,i)=>`<button data-n="${i+1}" aria-label="Niveau ${i+1}" aria-pressed="${i+1===nLv}">${i+1}</button>`).join('')+`<span>${W[nLv-1].n}</span>`;
- $('keys').textContent=surv?'Le torrent sans fin, de plus en plus vite. Un raté et c’est fini : seul le score compte. Plus bas, il y a aussi le double saut (Sauter deux fois) et le grappin (Sauter puis A).':(touch?'À gauche : bouge, saute et baisse-toi.':'Flèches : bouge, saute et baisse-toi.')+(dif?' Sauter deux fois : double saut. Sauter puis A : grappin. Les flèches servent aussi dans les actions.':' Boutons A, B, X, Y : les actions, tirées au hasard à chaque partie. Un raté et le niveau recommence.')}
+ $('keys').textContent=surv?'Le torrent sans fin, en difficile et de plus en plus vite. Un raté et c’est fini. Sauter deux fois : double saut. Sauter puis A : grappin. Les flèches servent aussi dans les actions.':(touch?'À gauche : bouge, saute et baisse-toi.':'Flèches : bouge, saute et baisse-toi.')+(dif?' Sauter deux fois : double saut. Sauter puis A : grappin. Les flèches servent aussi dans les actions.':' Boutons A, B, X, Y : les actions, tirées au hasard à chaque partie. Un raté et le niveau recommence.')}
 function pause(on){if(on&&mode==='run'){mode='pause';$('pz').hidden=false}else if(!on&&mode==='pause'){mode='run';$('pz').hidden=true;last=performance.now()}}
 function hud(){const s=S,p=SV?.72:cl(s.d/s.L,0,1),x=24+p*76;$('me').style.left=x+'%';$('chase').style.width=Math.max(0,x-3.5-cl(s.gap,0,1)*(SV?60:20))+'%';$('chase').style.background=s.w.ch[1];$('dl').textContent=(SV?fmt(s.d):Math.max(0,Math.round(s.L-s.d)))+' m';$('sc').textContent=fmt(score())+' pts';
  const cb=s.combo>1?s.combo:0;if(cb!==hud.c){hud.c=cb;$('combo').innerHTML=cb?`×${cb}<small>enchaînement</small>`:''}
@@ -787,7 +787,7 @@ function draw(dt){const s=S,w=s.w;tm+=dt;world.position.z=s.d;if(SV&&rivO){const
   if(t.sp&&t.t>.1&&Math.random()<dt*14)spark(t.x+t.sg*-Math.sin(t.a)*6.4,6,-a,7);const e=t.t*t.t*(3-2*t.t);t.m.rotation.z=t.sg*(t.a*e)+t.z0;t.m.position.y=t.y-e*Math.min(1,t.a*2.4)}
  SUNV.value.copy(sun.position).normalize().transformDirection(cam.matrixWorldInverse);pose(dt);bend.value.x=Math.sin(s.d*.006)*.0005;skyM.uniforms.t.value=tm;fireM.uniforms.w.value=tm;RV.tm.value=tm;PAS.U.tm.value=tm;
  if(goatRun){const g=goatRun;{const e=(g.f-s.d)/s.c.v;if(e>.55)g.z+=(-Math.min(s.c.v*.52,g.f-s.d-1)-g.z)*Math.min(1,dt*4);else g.z-=dt*s.c.v*.75}
-  let sy=0;for(const i of items){const q=i.d-s.d+g.z;if(i.gone||i.fork||q>4.5||q<-4.5-(i.k==='gap'?i.len:0))continue;const H=i.k==='block'?i.lane===g.lane?2.3:0:{low:1.3,beam:3.3,gap:1.6,act:3}[i.k]||0,u=q>0?q/4.5:q<-(i.len||0)?(-(i.len||0)-q)/4.5:0;sy=Math.max(sy,H*(1-u*u))}g.y=(g.y||0)+(sy-(g.y||0))*Math.min(1,dt*16);const x=g.lane*LX;goat.position.x+=(x-goat.position.x)*Math.min(1,dt*7);if(!goat.visible){goat.visible=true;goat.position.x=g.lane?0:LX}const h=Math.abs(Math.sin(tm*8));goat.position.set(goat.position.x,h*.45+g.y,g.z);goat.rotation.x=.13*Math.sin(tm*16+.5);goat.rotation.y+=(Math.max(-.5,Math.min(.5,(goat.position.x-x)*.45))-goat.rotation.y)*Math.min(1,dt*9);bond(tm*8/Math.PI%1);GLU.value=S.n<3?.12:.62;if(g.z<-60||s.d>g.end){goat.visible=false;goatRun=null}}
+  let sy=0;for(const i of items){const q=i.d-s.d+g.z;if(i.gone||i.fork||q>4.5||q<-4.5-(i.k==='gap'?i.len:0))continue;const H=i.k==='block'?i.lane===g.lane?2.3:0:{low:1.3,beam:3.3,gap:1.6,act:3}[i.k]||0,u=q>0?q/4.5:q<-(i.len||0)?(-(i.len||0)-q)/4.5:0;sy=Math.max(sy,H*(1-u*u))}g.y=(g.y||0)+(sy-(g.y||0))*Math.min(1,dt*16);const x=g.lane*LX;goat.position.x+=(x-goat.position.x)*Math.min(1,dt*7);if(!goat.visible){goat.visible=true;goat.position.x=g.lane?0:LX}const h=Math.abs(Math.sin(tm*8));goat.position.set(goat.position.x,h*.45+g.y,g.z);goat.rotation.x=.13*Math.sin(tm*16+.5);goat.rotation.y+=(Math.max(-.5,Math.min(.5,(goat.position.x-x)*.45))-goat.rotation.y)*Math.min(1,dt*9);bond(tm*8/Math.PI%1);GLU.value=[.12,.12,.62,.16,.5][(S.n-1)%5];if(g.z<-60||s.d>g.end){goat.visible=false;goatRun=null}}
  // poursuivant : débris et nuées
  const gd=s.over?mix(6,-9,cl(s.over,0,1)):mode==='win'||mode==='done'?20+(S.winT||0)*18:s.free?22:4.5+s.gap*24;s.sh+=(gd-s.sh)*Math.min(1,dt*3.5);const op=s.free||s.t<2.4&&mode==='run',nr=s.over||op?0:cl((.6-s.gap)*1.9,0,1);
  for(let i=0;i<NC;i++){const f=pf[i],b=Math.abs(Math.sin(tm*f.w+f.s)),lead=op?-f.z*.5+(i%5):s.over?f.z*.4:f.z-nr*(5+i%9);o3.position.set(op?(hash(i,8)-.5)*24:f.x*(1-nr*.12),f.y*(op?1.5+hash(i,9)*3:1.6)+b*(op?2.4:1.5),s.sh+lead);o3.scale.setScalar(f.r*(op?1+hash(i,2):1));o3.rotation.set(-tm*f.w,f.s,tm*f.w*.4);o3.updateMatrix();chase.setMatrixAt(i,o3.matrix)}chase.instanceMatrix.needsUpdate=true;
@@ -848,5 +848,7 @@ Promise.all(L.map(u=>(u.endsWith('json')?fetch(u).then(r=>{if(!r.ok)throw Error(
  $('play').disabled=false;$('play').textContent='Descendre';size();menu();requestAnimationFrame(frame)}).catch(e=>{$('play').textContent='Recharger';$('play').disabled=false;$('play').onclick=()=>location.reload();$('keys').textContent='Une image du jeu n’a pas pu se charger. Vérifie ta connexion puis recharge.'})}
 window.devale={goat,bond,get surv(){return surv},set surv(x){surv=x},get SV(){return SV},get dif(){return dif},set dif(x){dif=x},FX,look:()=>look(S.w,(S.n-1)%5),get ql(){return ql},cam,R,get S(){return S},get items(){return items},get mode(){return mode},start,press,step,finish,draw,hud,cfg};
 }
-</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</script><script>/* mises à jour : une nouvelle version se charge toute seule, jamais pendant une partie */
+if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let neuf=false,cache=false;const D=()=>window.devale?devale.mode:'menu',go=()=>{if(neuf&&!cache&&(D()==='menu'||document.hidden&&!['run','pause'].includes(D()))){cache=true;location.reload()}};
+sw.addEventListener('controllerchange',()=>{if(had){neuf=true;go()}});sw.register('sw.js',{updateViaCache:'none'}).then(r=>{const u=()=>r.update().catch(()=>{});u();document.addEventListener('visibilitychange',()=>{go();if(!document.hidden)u()});setInterval(()=>{go();if(!document.hidden&&D()!=='run')u()},20000);setInterval(go,1500)}).catch(()=>{})}</script>
 </body></html>
