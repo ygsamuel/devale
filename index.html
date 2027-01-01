@@ -392,7 +392,7 @@ function finalise(){if(mirOn&&RM&&!(S.leap&&S.leap.cab)){mirror();RF.t.value=RM.
 
 /* ---------- Construction d'un niveau ---------- */
 let surv=false,dif=false,SV=null; // survie, mode difficile, fabrication du torrent sans fin
-const SD=-99,cfgS=d=>{const k=d/480;return{v:Math.min(23.5,18.8+k*.7),gap:1.7,ql:5,qp:Math.max(.5,.667-k*.025),see:Math.max(1.55,1.65-k*.02),hit:Math.min(.5,.475+k*.004),pr:Math.max(.95,1.075-k*.02)}};
+const SD=-99,cfgS=d=>{const k=d/480;return{v:Math.min(24.5,20+k*.7),gap:1.7,ql:5,qp:Math.max(.5,.598-k*.015),see:1.55,hit:.5,pr:Math.max(.93,1-k*.01)}};
 const LX=2.3,HW=4,CH=40;let S0=W[0],S=null,items=[],chunks=[],tops=[],fires=null,mode='menu',nLv=1;
 let save={max:5,best:0,top:[],nom:''};try{save=Object.assign(save,JSON.parse(localStorage.getItem('devale2')||'{}'))}catch(e){}save.max=5;save.top=Array.isArray(save.top)?save.top.filter(a=>a&&(save.v===2||a.l===1)):[];save.v=2;
 const keep=()=>{try{localStorage.setItem('devale2',JSON.stringify(save))}catch(e){}};
@@ -486,8 +486,8 @@ function planH(n,c){const L=Math.round(c.v*c.time),ev=[],end=L-c.v*2.2,v=c.v,W0=
   {const bs=['beam','b2','jb','bj','rouler'].includes(last);if(t==='fork')d+=v*(bs?1:.5);else if(t==='pont'&&bs)d+=v*.45}
   ev.push({t,d});d+=t==='row'?v*DUR.row:len;last=t}
  return{L,ev}}
-function*planS(){let d=18.8*3,k=0,bag=[],last='',cabAt=rnd(520,700),hb=false;
- const K0=['zig','zig','pont','pont','pont','act','act','roll','beam','low','gap','drop','combo'],K1=['g2','b2','jb','bj','dj','dj','gr','gr','act','act','act','act','act','zig','gap','beam','low','pont','pont'],bas=['beam','b2','jb','bj','rouler','combo'];
+function*planS(){let d=20*3,k=0,bag=[],last='',cabAt=rnd(520,700),hb=false;
+ const K0=['zig','zig','pont','pont','pont','act','act','roll','beam','low','gap','drop','combo'],K1=['g2','b2','jb','bj','dj','dj','gr','gr','act','act','act','act','act','zig','gap','beam','low','pont','drop','rouler'],bas=['beam','b2','jb','bj','rouler','combo'];
  for(;;){const c=cfgS(d),v=c.v,hd=d>SD;k++;if(hd!==hb){hb=hd;bag=[];k=1}let t;
   if(d>cabAt&&bas.indexOf(last)<0){t='cable';cabAt=d+rnd(750,1100)}
   else if(!hd)t=k%5===4?'qte':k%6===5?'fork':0;
